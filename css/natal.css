@@ -1,45 +1,34 @@
 /* Tema de Natal: decoração por cima do design, sem mudar o site.
    Liga sozinho de 1º/12 a 6/01 (js/natal.js). Para tirar de vez: apague as duas linhas de natal no index.html. */
 
-/* Varal de luzes no alto da abertura */
-.natal-varal{position:absolute;left:0;right:0;top:calc(var(--header-h) + env(safe-area-inset-top,0px) - 4px);height:78px;z-index:1;pointer-events:none;opacity:0;animation:natal-entra 1.4s var(--ease) 2.2s forwards}
-.natal-varal svg{display:block;width:100%;height:100%;overflow:visible}
-.natal-varal .fio{fill:none;stroke:rgba(201,160,99,.75);stroke-width:1.1}
-.natal-varal .bocal{fill:var(--gold-3)}
-.natal-varal .lampada{transform-box:fill-box;transform-origin:50% 0;animation:natal-pisca 3.2s ease-in-out infinite}
-.natal-varal .lampada.l1{fill:#F6E3B8;filter:drop-shadow(0 0 5px rgba(246,227,184,.95))}
-.natal-varal .lampada.l2{fill:#E9B9B9;filter:drop-shadow(0 0 5px rgba(233,185,185,.9))}
-.natal-varal .lampada.l3{fill:#C9A063;filter:drop-shadow(0 0 5px rgba(233,210,166,.95))}
-.natal-varal .lampada.l4{fill:#B4415F;filter:drop-shadow(0 0 5px rgba(180,65,95,.9))}
-/* Nas outras páginas (fundo claro): fio mais escuro e luz mais suave */
-.page-hero .natal-varal{top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 2px);animation-delay:.4s}
-.natal-varal--claro .fio{stroke:rgba(184,147,90,.85)}
-.natal-varal--claro .lampada.l1{fill:#E9C987}
+/* Guirlanda de pinheiro com bolas, luzinhas e bolas penduradas, no alto da abertura e das outras páginas */
+.natal-topo{position:absolute;left:0;right:0;top:calc(var(--header-h) + env(safe-area-inset-top,0px) - 22px);height:300px;z-index:1;pointer-events:none;opacity:0;animation:natal-entra 1.6s var(--ease) 2.1s forwards}
+.page-hero .natal-topo{top:calc(var(--header-h) + env(safe-area-inset-top,0px) - 14px);animation-delay:.3s}
+.natal-topo canvas{position:absolute;inset:0;width:100%;height:100%}
 
-/* Neve suave sobre a foto da abertura */
+/* Neve sobre a foto da abertura */
 .natal-neve{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
-/* Selo "Boas Festas" girando devagar */
-.natal-selo{position:absolute;right:var(--pad);bottom:96px;z-index:2;width:136px;height:136px;pointer-events:none;opacity:0;animation:natal-entra 1.4s var(--ease) 2.6s forwards}
-.natal-selo .disco{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(107,24,50,.78),rgba(28,14,18,.82));box-shadow:0 0 0 1px rgba(201,160,99,.55),0 18px 40px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+/* Selo "Boas Festas" girando devagar, com um raminho de pinheiro e duas bolas no meio */
+.natal-selo{position:absolute;right:var(--pad);bottom:96px;z-index:2;width:156px;height:156px;pointer-events:none;opacity:0;animation:natal-entra 1.4s var(--ease) 2.6s forwards}
+.natal-selo .disco{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(107,24,50,.86),rgba(28,14,18,.9));box-shadow:0 0 0 1px rgba(201,160,99,.65),0 0 0 6px rgba(201,160,99,.08),0 18px 40px rgba(0,0,0,.4);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
 .natal-selo svg{position:absolute;inset:0;width:100%;height:100%}
 .natal-selo .giro{transform-origin:50% 50%;animation:natal-gira 26s linear infinite}
 .natal-selo text{font-family:var(--font-body);font-size:9.4px;font-weight:500;letter-spacing:.28em;fill:var(--gold-2);text-transform:uppercase}
-.natal-selo .estrela{fill:var(--gold);filter:drop-shadow(0 0 6px rgba(233,210,166,.8))}
-.natal-selo .ramo{fill:none;stroke:#7E9C7A;stroke-width:1.4;stroke-linecap:round}
-.natal-selo .baga{fill:#C2405F}
+.natal-selo .selo-centro{position:absolute;left:50%;top:50%;width:80px;height:80px;transform:translate(-50%,-50%)}
 
 @keyframes natal-entra{to{opacity:1}}
-@keyframes natal-pisca{0%,100%{opacity:1}50%{opacity:.45}}
 @keyframes natal-gira{to{transform:rotate(360deg)}}
 
 @media (max-width:760px){
-  .natal-varal{height:58px}
-  /* No celular o texto da abertura fica embaixo: o selo vai para o alto, à direita */
-  .natal-selo{width:104px;height:104px;right:16px;bottom:auto;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 66px)}
+  .natal-topo{height:210px;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 2px)}
+  .page-hero .natal-topo{top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 2px)}
+  /* No celular o texto da abertura fica embaixo: o selo vai para o alto, à direita, abaixo da guirlanda */
+  .natal-selo{width:112px;height:112px;right:16px;bottom:auto;top:calc(var(--header-h) + env(safe-area-inset-top,0px) + 92px)}
   .natal-selo text{font-size:9.8px}
+  .natal-selo .selo-centro{width:58px;height:58px}
 }
 @media (prefers-reduced-motion:reduce){
-  .natal-varal,.natal-selo{animation:none;opacity:1}
-  .natal-varal .lampada,.natal-selo .giro{animation:none}
+  .natal-topo,.natal-selo{animation:none;opacity:1}
+  .natal-selo .giro{animation:none}
 }

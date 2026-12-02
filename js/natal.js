@@ -243,7 +243,7 @@
         : [{ x: 0.475, L: 72, r: 16, cor: 'ouro' }, { x: 0.515, L: 128, r: 13, cor: 'vinho' }, { x: 0.955, L: 52, r: 14, cor: 'champanhe' }]
     })];
     Array.prototype.forEach.call(document.querySelectorAll('.page-hero'), function (p, i) {
-      decoracoes.push(criarDecoracao(p, { semente: 3100 + i, claro: true, penduradas: window.innerWidth < 760 ? [] : [{ x: 0.88, L: 64, r: 14, cor: 'vinho' }, { x: 0.93, L: 108, r: 12, cor: 'ouro' }] }));
+      decoracoes.push(criarDecoracao(p, { semente: 3100 + i, claro: true, penduradas: window.innerWidth < 760 ? [] : [{ x: 0.93, L: 50, r: 13, cor: 'vinho' }, { x: 0.968, L: 84, r: 11, cor: 'ouro' }] }));
     });
 
     // ---------- Selo "Boas Festas" ----------

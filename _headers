@@ -1,0 +1,8 @@
+# Netlify: por quanto tempo o celular guarda cada arquivo. Nas próximas visitas o site abre sem baixar tudo de novo.
+# Páginas, estilos e scripts não entram aqui: o celular sempre confere se há versão nova.
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=604800
+/video/*
+  Cache-Control: public, max-age=604800

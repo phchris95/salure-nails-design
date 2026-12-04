@@ -8,16 +8,18 @@
 <meta name="keywords" content="nail designer São Paulo, alongamento de unhas Freguesia do Ó, esmaltação em gel Zona Norte, banho de gel São Paulo, reconstrução de unhas São Paulo">
 <meta name="theme-color" content="#1C0E12">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- Segurança: o navegador só executa os scripts do próprio site e só carrega fontes do Google Fonts -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<!-- Segurança: o navegador só executa os scripts do próprio site e só carrega as fontes do próprio site -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self'; connect-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta property="og:type" content="business.business">
 <meta property="og:title" content="Salure Nails Design | Seu momento de autocuidado começa aqui">
 <meta property="og:description" content="Nail designer especializada em alongamento, blindagem, banho de gel e nail art na Freguesia do Ó, São Paulo.">
 <meta property="og:locale" content="pt_BR">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💅</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Outfit:wght@300..600&display=swap">
+<!-- Velocidade: o que a abertura e o topo usam já começa a baixar aqui -->
+<link rel="preload" href="fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/fraunces-latin-opsz-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-mask.png" as="image" crossorigin>
 <link rel="stylesheet" href="css/estilo.css">
 <link rel="stylesheet" href="css/natal.css"><!-- tema de Natal: 1º/12 a 6/01 -->
 <!-- Dados estruturados para o Google: BeautySalon -->
@@ -93,7 +95,7 @@
   <div class="hero" id="hero">
     <div class="hero-media">
       <div class="hero-zoom">
-        <img class="hero-poster" data-img="poster" alt="">
+        <img class="hero-poster" data-img="poster" src="img/hero-poster.jpg" fetchpriority="high" alt="">
         <video class="hero-video" data-video="hero" data-src="video/hero.mp4" muted playsinline loop preload="none" aria-hidden="true"></video>
       </div>
       <div class="hero-shade"></div>

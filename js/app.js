@@ -72,7 +72,15 @@
   const FILTERS = [['todos', 'Todos'], ['francesinha', 'Francesinha'], ['boomer', 'Baby boomer'], ['glitter', 'Glitter'], ['nailart', 'Nail art'], ['liso', 'Liso'], ['cromado', 'Perolado e cromado'], ['pedrarias', 'Pedrarias']];
 
   /* ---------------- Conteúdo comum ---------------- */
-  $$('[data-img]').forEach((el) => { const s = IMG[el.dataset.img]; if (s) el.src = s; });
+  // Velocidade: durante a abertura a internet fica só para o que ela mostra (fontes, logo e foto do topo).
+  // As outras fotos começam quando a abertura sobe (siteOpened), e só as que estão perto da tela;
+  // o resto do site vem logo depois (loadRest), como antes, para as páginas trocarem sem esperar.
+  const lazyImgs = [], openQueue = [];
+  let opened = false;
+  $$('[data-img]').forEach((el) => { const s = IMG[el.dataset.img]; if (!s) return; if (el.dataset.img === 'poster') el.src = s; else { el.loading = 'lazy'; lazyImgs.push([el, s]); } });
+  const whenOpen = (fn) => { if (opened) fn(); else openQueue.push(fn); };
+  const siteOpened = () => { if (opened) return; opened = true; lazyImgs.forEach(([el, s]) => { el.src = s; }); openQueue.splice(0).forEach((fn) => fn()); };
+  const loadRest = () => setTimeout(() => $$('img[data-img][loading="lazy"]').forEach((el) => { el.loading = 'eager'; }), 1500);
   $$('[data-wa]').forEach((a) => { a.href = waLink(a.dataset.wa || DEFAULT_MSG); a.target = '_blank'; a.rel = 'noopener'; });
   $('#year').textContent = new Date().getFullYear();
   const STAR = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6L22 9.3l-5 4.6 1.4 7.1L12 17.8l-6.4 3.2L7 14l-5-4.7 7.1-.7z"/></svg>';
@@ -108,7 +116,9 @@
     });
     v.src = list[0];
   }
-  if (!reduceMotion) {
+  // Os vídeos começam a baixar depois das fontes, para não disputar a internet com a abertura
+  const startVideos = () => {
+    if (reduceMotion) return;
     const vio = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         const v = e.target;
@@ -124,7 +134,7 @@
       });
     }, { rootMargin: '200px 0px' });
     $$('video[data-video]').forEach((v) => vio.observe(v));
-  }
+  };
 
   /* ---------------- Brilhos dourados no topo ---------------- */
   (function sparkles(canvas) {
@@ -620,7 +630,7 @@
     // É feita aqui no aparelho (canvas), sem servidor. No celular vai pelo "compartilhar";
     // no computador, a cliente baixa e anexa na conversa.
     const logoImg = new Image();
-    logoImg.src = 'img/logo.png';
+    whenOpen(() => { logoImg.src = 'img/logo.png'; }); // só para a imagem do pedido; não disputa a internet com a abertura
     const LEN_CARD = { curta: 'Curto', media: 'Médio', longa: 'Longo' };
     function rr(c, x, y, w, h, r) {
       c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r);
@@ -791,7 +801,7 @@
       } catch (err) { console.error(err); }
     };
     base.onload = ready; atlas.onload = ready;
-    base.src = IMG.hand; atlas.src = IMG.atlas;
+    whenOpen(() => { base.src = IMG.hand; atlas.src = IMG.atlas; });
 
     // prévia animada no cartão da página inicial
     const MINI = [
@@ -1037,15 +1047,22 @@
   /* ---------------- Abertura ---------------- */
   const loader = $('#loader');
   const hideLoader = () => { loader.remove(); document.documentElement.classList.remove('is-loading'); };
-  if (!animate) { activateView(routeFromHash()); hideLoader(); return; }
+  if (!animate) { activateView(routeFromHash()); hideLoader(); siteOpened(); startVideos(); loadRest(); return; }
   document.documentElement.classList.add('is-loading');
   ROUTES.forEach((r) => { views[r].hidden = r !== routeFromHash(); });
   if (lenis) lenis.stop();
   cursor();
   const ready = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
-  Promise.all([Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]), new Promise((r) => setTimeout(r, 1400))]).then(() => {
+  const fontsOk = Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]);
+  fontsOk.then(startVideos);
+  // A abertura dura o tempo do logo sendo escrito (a barrinha, 1,5 s desde que aparece), sem somar o tempo de baixar os scripts
+  const bar = $('.loader-bar i');
+  const barAnim = bar && bar.getAnimations ? bar.getAnimations()[0] : null;
+  const intro = Promise.race([barAnim ? barAnim.finished.catch(() => {}) : new Promise(() => {}), new Promise((r) => setTimeout(r, 1400))]);
+  Promise.all([fontsOk, intro]).then(() => {
     activateView(routeFromHash());
-    gsap.timeline({ onComplete: () => { firstLoad = false; if (lenis) lenis.start(); ScrollTrigger.refresh(); } })
+    siteOpened();
+    gsap.timeline({ onComplete: () => { firstLoad = false; if (lenis) lenis.start(); ScrollTrigger.refresh(); loadRest(); } })
       .to(loader, { yPercent: -100, duration: 1, ease: 'power4.inOut', onComplete: hideLoader })
       .from('.site-header', { yPercent: -100, opacity: 0, duration: 1, ease: 'power3.out' }, 0.6);
   });
